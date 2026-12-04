@@ -31,8 +31,10 @@ const assessmentSchema = z.object({
 type AssessmentForm = z.infer<typeof assessmentSchema>;
 
 export default function NewAssessmentDialog({
+  termId,
   courseId,
 }: {
+  termId: string;
   courseId: string;
 }) {
   const userId = useUserId();
@@ -66,7 +68,10 @@ export default function NewAssessmentDialog({
       if (error) throw error;
     },
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['course', courseId] });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['term', termId] }),
+        queryClient.invalidateQueries({ queryKey: ['terms', userId] }),
+      ]);
       reset();
       setOpen(false);
     },

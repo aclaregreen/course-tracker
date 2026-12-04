@@ -1,28 +1,10 @@
 import NewCourseDialog from '@/components/courses/NewCourseDialog';
-import { supabase } from '@/supabaseClient';
-import { useQuery } from '@tanstack/react-query';
+import { useTerm } from '@/hooks/useTerm';
 import { Link, useParams } from 'react-router';
 
 export default function TermDetails() {
   const { termId } = useParams();
-  const {
-    data: term,
-    isPending,
-    isError,
-  } = useQuery({
-    queryKey: ['term', termId],
-    queryFn: async () => {
-      if (!termId) throw new Error('No term id');
-      const { data, error } = await supabase
-        .from('terms')
-        .select('*, courses(*)')
-        .eq('id', termId)
-        .single();
-      if (error) throw error;
-      return data;
-    },
-    enabled: !!termId,
-  });
+  const { data: term, isPending, isError } = useTerm(termId);
 
   if (isPending) return <p>Loading term...</p>;
   if (isError) return <p>Couldn't load your term. Please try again.</p>;
@@ -43,7 +25,7 @@ export default function TermDetails() {
           {term.courses.map((course) => (
             <Link
               key={course.id}
-              to={`/courses/${course.id}`}
+              to={`/terms/${term.id}/courses/${course.id}`}
               className="content-card"
             >
               <div className="content-card-header">

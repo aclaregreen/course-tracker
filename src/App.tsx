@@ -18,7 +18,10 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/" element={<Home />} />
             <Route path="/terms/:termId" element={<TermDetails />} />
-            <Route path="/courses/:courseId/" element={<CourseDetails />} />
+            <Route
+              path="/terms/:termId/courses/:courseId"
+              element={<CourseDetails />}
+            />
           </Route>
         </Routes>
       </AuthProvider>

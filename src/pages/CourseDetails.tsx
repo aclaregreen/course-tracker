@@ -1,35 +1,19 @@
 import CourseOverview from '@/components/courses/CourseOverview';
 import NewAssessmentDialog from '@/components/courses/NewAssessmentDialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { supabase } from '@/supabaseClient';
-import { useQuery } from '@tanstack/react-query';
+import { useTerm } from '@/hooks/useTerm';
 import { useParams } from 'react-router';
 
 export default function CourseDetails() {
-  const { courseId } = useParams();
-  const {
-    data: course,
-    isPending: coursePending,
-    isError,
-  } = useQuery({
-    queryKey: ['course', courseId],
-    queryFn: async () => {
-      if (!courseId) throw new Error('No course id');
-      const { data, error } = await supabase
-        .from('courses')
-        .select(
-          '*, terms(title, start_date, end_date), grading_categories(*), assessments(*)',
-        )
-        .eq('id', courseId)
-        .single();
-      if (error) throw error;
-      return data;
-    },
-    enabled: !!courseId,
-  });
+  const { termId, courseId } = useParams();
+  // Uses the term's cached data; the course is picked out of it below
+  const { data: term, isPending, isError } = useTerm(termId);
 
-  if (coursePending) return <p>Loading course...</p>;
+  if (isPending) return <p>Loading course...</p>;
   if (isError) return <p>Couldn't load your course. Please try again.</p>;
+
+  const course = term.courses.find((c) => c.id === courseId);
+  if (!course) return <p>Course not found.</p>;
 
   return (
     <div className="page">
@@ -37,7 +21,7 @@ export default function CourseDetails() {
         <div>
           <h1 className="page-title">{course.title}</h1>
         </div>
-        <NewAssessmentDialog courseId={course.id} />
+        <NewAssessmentDialog termId={term.id} courseId={course.id} />
       </div>
       <Tabs defaultValue="overview">
         <TabsList>

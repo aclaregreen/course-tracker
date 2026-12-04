@@ -384,9 +384,28 @@ body {
   font-weight: 500;
 }
 
-.item-meta {
+/* Grey sub-line under the title: course code, due date, weight */
+.item-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+/* Score box on the right of a row */
+.score-field {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
   font-size: 0.875rem;
   color: var(--muted-foreground);
+}
+
+.score-input {
+  width: 4.5rem;
+  text-align: center;
 }
 
 /* Small label, e.g. the course code on the term's assessment list */

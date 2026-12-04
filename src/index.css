@@ -335,3 +335,48 @@ body {
   grid-template-columns: 1fr auto;
   gap: 0.5rem;
 }
+
+/* Lists of rows (assessments, tasks, ...) */
+.list-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.section-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.item-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Title on the left, details on the right */
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.item-row + .item-row {
+  border-top: 1px solid var(--border);
+}
+
+.item-title {
+  flex: 1;
+  font-weight: 500;
+}
+
+.item-meta {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}

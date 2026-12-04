@@ -2,6 +2,7 @@ import AssessmentList from '@/components/assessments/AssessmentList';
 import NewCourseDialog from '@/components/courses/NewCourseDialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useTerm } from '@/hooks/useTerm';
+import { calculateGrade, formatGrade } from '@/lib/assessments';
 import { Link, useParams } from 'react-router';
 
 export default function TermDetails() {
@@ -41,6 +42,9 @@ export default function TermDetails() {
                 >
                   <div className="content-card-header">
                     <h3 className="content-card-title">{course.title}</h3>
+                    <span>
+                      {formatGrade(calculateGrade(course.assessments))}
+                    </span>
                   </div>
                   <p className="content-card-subtitle">{course.course_code}</p>
                 </Link>

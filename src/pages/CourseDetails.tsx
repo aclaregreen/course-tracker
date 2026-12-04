@@ -33,7 +33,7 @@ export default function CourseDetails() {
         </TabsList>
 
         <TabsContent value="overview">
-          <CourseOverview />
+          <CourseOverview assessments={course.assessments} />
         </TabsContent>
         <TabsContent value="assessments">
           <AssessmentList assessments={course.assessments} />

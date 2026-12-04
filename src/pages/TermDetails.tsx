@@ -1,31 +1,17 @@
-import NewCourseDialog from '@/components/NewCourseDialog';
-import { supabase } from '@/supabaseClient';
-import { useQuery } from '@tanstack/react-query';
+import AssessmentList from '@/components/assessments/AssessmentList';
+import NewCourseDialog from '@/components/courses/NewCourseDialog';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useTerm } from '@/hooks/useTerm';
 import { Link, useParams } from 'react-router';
 
 export default function TermDetails() {
   const { termId } = useParams();
-  const {
-    data: term,
-    isPending,
-    isError,
-  } = useQuery({
-    queryKey: ['term', termId],
-    queryFn: async () => {
-      if (!termId) throw new Error('No term id');
-      const { data, error } = await supabase
-        .from('terms')
-        .select('*, courses(*)')
-        .eq('id', termId)
-        .single();
-      if (error) throw error;
-      return data;
-    },
-    enabled: !!termId,
-  });
+  const { data: term, isPending, isError } = useTerm(termId);
 
   if (isPending) return <p>Loading term...</p>;
   if (isError) return <p>Couldn't load your term. Please try again.</p>;
+
+  const assessments = term?.courses.flatMap((c) => c.assessments);
 
   return (
     <div className="page">
@@ -36,24 +22,36 @@ export default function TermDetails() {
         </div>
         <NewCourseDialog termId={term.id} />
       </div>
-      {term.courses.length === 0 ? (
-        <p>No courses yet</p>
-      ) : (
-        <div className="card-grid">
-          {term.courses.map((course) => (
-            <Link
-              key={course.id}
-              to={`/terms/${term.id}/courses/${course.id}`}
-              className="content-card"
-            >
-              <div className="content-card-header">
-                <h3 className="content-card-title">{course.title}</h3>
-              </div>
-              <p className="content-card-subtitle">{course.course_code}</p>
-            </Link>
-          ))}
-        </div>
-      )}
+      <Tabs defaultValue="courses">
+        <TabsList>
+          <TabsTrigger value="courses">Courses</TabsTrigger>
+          <TabsTrigger value="assessments">Assessments</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="courses">
+          {term.courses.length === 0 ? (
+            <p>No courses yet</p>
+          ) : (
+            <div className="card-grid">
+              {term.courses.map((course) => (
+                <Link
+                  key={course.id}
+                  to={`/terms/${term.id}/courses/${course.id}`}
+                  className="content-card"
+                >
+                  <div className="content-card-header">
+                    <h3 className="content-card-title">{course.title}</h3>
+                  </div>
+                  <p className="content-card-subtitle">{course.course_code}</p>
+                </Link>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+        <TabsContent value="assessments">
+          <AssessmentList assessments={assessments} courses={term.courses} />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import CourseAssessments from '@/components/courses/CourseAssessments';
+import AssessmentList from '@/components/assessments/AssessmentList';
 import CourseOverview from '@/components/courses/CourseOverview';
 import NewAssessmentDialog from '@/components/courses/NewAssessmentDialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -36,7 +36,7 @@ export default function CourseDetails() {
           <CourseOverview />
         </TabsContent>
         <TabsContent value="assessments">
-          <CourseAssessments assessments={course.assessments} />
+          <AssessmentList assessments={course.assessments} />
         </TabsContent>
         <TabsContent value="weeks"></TabsContent>
         <TabsContent value="grades"></TabsContent>

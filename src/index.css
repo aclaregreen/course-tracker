@@ -371,12 +371,31 @@ body {
   border-top: 1px solid var(--border);
 }
 
-.item-title {
+/* Title with optional sub-line (course code) stacked under it */
+.item-main {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.item-title {
   font-weight: 500;
 }
 
 .item-meta {
   font-size: 0.875rem;
   color: var(--muted-foreground);
+}
+
+/* Small label, e.g. the course code on the term's assessment list */
+.item-badge {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  border-radius: calc(var(--radius) * 0.6);
+  white-space: nowrap;
 }

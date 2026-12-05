@@ -1,6 +1,6 @@
 import AssessmentList from '@/components/assessments/AssessmentList';
 import CourseOverview from '@/components/courses/CourseOverview';
-import NewAssessmentDialog from '@/components/courses/NewAssessmentDialog';
+import NewAssessmentDialog from '@/components/assessments/NewAssessmentDialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useTerm } from '@/hooks/useTerm';
 import { useParams } from 'react-router';

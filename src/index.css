@@ -362,9 +362,42 @@ body {
 /* Title on the left, details on the right */
 .item-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
   padding: 0.75rem 1rem;
+}
+
+/* Edit panel: full width so it wraps under the row, and slides down when opened */
+.item-edit {
+  flex-basis: 100%;
+  margin: 0.25rem -1rem -0.75rem;
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+  animation: drop-down 150ms ease-out;
+}
+
+.item-edit form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.item-edit-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Push Delete to the far right, away from Save */
+.item-edit-actions > :last-child {
+  margin-left: auto;
+}
+
+@keyframes drop-down {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
 }
 
 .item-row + .item-row {
